@@ -47,7 +47,7 @@ Most of the contract is optional, and the example exercises more of it than a ty
 
 The example does not use embeddings. If your plugin adds query embedding, follow the host's native async pattern: MCP tools that encode queries are `async`, call `await model_backend.async_embed_texts(...)`, and pass the vector to the synchronous reader lookup. Resolve model and index settings from the store's registered model record; if the live model is not registered, raise `NOT_FOUND` instead of falling back to another record. Stored-vector queries against the host store must use a vector from that same registered model and provider.
 
-Open and close **plugin-owned** DuckDB stores per operation. Never close what `context.embedding_backend_factory()` returns: it is the host's shared reader, and the host owns its lifecycle. Map backend failures to public `GroundworkersError` codes with `embedding_store_error`.
+Open and close **plugin-owned** DuckDB stores per operation. Never close what `context.embedding_backend_factory()` returns: it is the host's shared reader, and the host owns its lifecycle. Use `embedding_store_error` to map store failures to `GroundworkersError` codes. Import both names from `groundworkers.plugins`.
 
 Keep this path covered with tests that call the registered tool on a running event loop using an async-only backend, check missing or incompatible registry records, and verify an isolated DuckDB writer can open after a query. The detailed agent checklist is in `AGENTS.md` and remains in repositories created from this template after the bootstrap step removes this file.
 
@@ -89,7 +89,7 @@ git config core.hooksPath .githooks
 
 The version reads as something like `0.1.dev3+g1a2b3c4`. `hatch-vcs` derives the version from git tags, and a new repository has none. The first release creates the first tag, after which the version is ordinary. Do not reintroduce a static `version =` into `pyproject.toml`.
 
-The template requires the published Groundworkers 0.10 stack: `groundworkers[tui]>=0.10,<1` and `oa-configurator>=2.1,<3`. Import secret annotations such as `Sensitive` and `Secret` from `oa_configurator.refs`, and the lint types from `groundworkers.plugins` (re-exported by `linting.py`). Keep these dependency floors when bootstrapping a new plugin so its wheel resolves to a compatible host and configurator. A plugin that reads DuckDB vocabularies or DuckDB VSS embeddings also needs the `duckdb` extra: `groundworkers[tui,duckdb]>=0.10,<1`.
+The template requires `groundworkers[tui]>=0.13,<1` and `oa-configurator>=2.1,<3`. Import Groundworkers plugin types and helpers from `groundworkers.plugins`, including `build_app_config`, `Command`, `CommandPlan` and `CommandStep`. Import secret annotations such as `Sensitive` and `Secret` from `oa_configurator.refs`. Keep these dependency floors when bootstrapping a plugin. If your plugin reads DuckDB vocabularies or DuckDB VSS embeddings, use `groundworkers[tui,duckdb]>=0.13,<1`.
 
 Check a configured plugin's settings without starting the server: `groundworkers lint-plugins --config-path /path/to/config.toml` prints a JSON report and exits 1 on any error.
 

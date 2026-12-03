@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import argparse
 
-from groundworkers.bootstrap import build_app_config
+from groundworkers.plugins import build_app_config
 from oa_configurator import Resolver
 
 from gw_plugin_template.adapters import CatalogueAdapter, CatalogueEntry
