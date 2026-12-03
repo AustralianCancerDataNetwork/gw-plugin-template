@@ -16,12 +16,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from groundworkers.application.setup.maintenance_runs import (
+from groundworkers.plugins import (
     Command,
     CommandPlan,
     CommandStep,
-)
-from groundworkers.plugins import (
     PluginContext,
     PluginReadinessResult,
     PluginSetupArgument,

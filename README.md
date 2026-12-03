@@ -37,11 +37,13 @@ Values can be set by hand, or through `omop-config` and the Groundworkers setup 
 
 ## Configuration linting
 
-`plugin.lint_config(config)` demonstrates the optional `GroundworkersPluginLinter` capability. Groundworkers defines the shared protocol and report types in `groundworkers.plugins`; this template method returns structured diagnostics with a stable code, severity, message and configuration path. The example checks whether the optional catalogue snapshot can be used, and never includes the configured path or secret values in a diagnostic. Groundworkers releases that include the linter protocol discover this hook. Older hosts can still load the template, but ignore this optional method. It covers plugin configuration only; prompt packs and Groundworkers knowledge packs need validation in their owning subsystems. Run this hook through `groundworkers lint-plugins`; the template does not define a separate CLI.
+`plugin.lint_config(config)` demonstrates the optional `GroundworkersPluginLinter` capability. Groundworkers defines the shared protocol and report types in `groundworkers.plugins`; this template method returns structured diagnostics with a stable code, severity, message and configuration path. The example checks whether the optional catalogue snapshot can be used, and never includes the configured path or secret values in a diagnostic. Groundworkers discovers this hook when it loads the plugin. Use pack-specific validation for prompt packs and Groundworkers knowledge packs. Run this hook through `groundworkers lint-plugins`; the template does not define a separate CLI.
 
 ## Setup
 
 The plugin contributes one step, **Refresh catalogue**, to the Groundworkers setup console. Selecting it runs `python -m gw_plugin_template.setup_cli refresh` as a separate process through the host's maintenance-run store, so progress, logs, cancellation and retry behave as they do for the host's own operations.
+
+Import `Command`, `CommandPlan` and `CommandStep` from `groundworkers.plugins` to define a setup step. The setup CLI imports `build_app_config` from the same module to load configuration.
 
 The same command can be run directly:
 
