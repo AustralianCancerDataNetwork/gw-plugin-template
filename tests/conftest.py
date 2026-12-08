@@ -24,7 +24,7 @@ class FakeServer:
 
     tools: dict[str, Callable[..., Any]] = field(default_factory=dict)
 
-    def tool(self, name: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    def tool(self, name: str, **_metadata) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
             self.tools[name] = func
             return func
