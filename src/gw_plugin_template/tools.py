@@ -24,14 +24,14 @@ def _entry(entry: CatalogueEntry) -> dict[str, str]:
 def register_tools(server: Any, service: GwPluginTemplateService) -> None:
     """Register this plugin's tools against the shared guarded server."""
 
-    @server.tool("gw_plugin_template_list")
+    @server.tool("gw_plugin_template_list", effect_class="read")
     def gw_plugin_template_list(limit: int | None = None) -> dict[str, object]:
         """List catalogue entries published by this plugin."""
 
         entries = service.entries(limit)
         return {"count": len(entries), "entries": [_entry(e) for e in entries]}
 
-    @server.tool("gw_plugin_template_search")
+    @server.tool("gw_plugin_template_search", effect_class="read")
     def gw_plugin_template_search(
         term: str, limit: int | None = None
     ) -> dict[str, object]:
@@ -44,7 +44,7 @@ def register_tools(server: Any, service: GwPluginTemplateService) -> None:
             "entries": [_entry(e) for e in entries],
         }
 
-    @server.tool("gw_plugin_template_status")
+    @server.tool("gw_plugin_template_status", effect_class="read")
     def gw_plugin_template_status() -> dict[str, object]:
         """Return the same read-only readiness report the setup console shows."""
 
